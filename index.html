@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Data Table</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        table{
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+        }
+
+        table, th, td{
+            border: 1px solid black;
+        }
+
+        th, td{
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>User Form</h2>
+
+    <form id="userForm">
+        <input type="text" id="name" placeholder="Enter Name" required>
+
+        <input type="number" id="age" placeholder="Enter Age" required>
+
+        <input type="text" id="city" placeholder="Enter City" required>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>City</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        </tbody>
+    </table>
+
+<script>
+
+    // Array to store data
+    let users = [];
+
+    // Form submit event
+    document.getElementById("userForm").addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        // Get input values
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let city = document.getElementById("city").value;
+
+        // Create object
+        let user = {
+            name: name,
+            age: age,
+            city: city
+        };
+
+        // Save into array
+        users.push(user);
+        // Save array permanently
+        localStorage.setItem("users", JSON.stringify(users));
+        // Read data
+         JSON.parse(localStorage.getItem("users"))
+
+        // Display in table
+        displayData();
+
+        // Clear form
+        document.getElementById("userForm").reset();
+    });
+
+    // Function to display table data
+    function displayData(){
+
+        let tableBody = document.querySelector("#dataTable tbody");
+
+        // Clear old rows
+        tableBody.innerHTML = "";
+
+        // Loop through array
+        users.forEach(function(user){
+
+            let row = `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.age}</td>
+                    <td>${user.city}</td>
+                </tr>
+            `;
+
+            tableBody.innerHTML += row;
+        });
+    }
+
+</script>
+
+</body>
+</html>
